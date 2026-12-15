@@ -11,6 +11,7 @@ import BuscadorCriterios from "../../components/BuscadorCriterios.astro";
 import { CRITERIOS, PAUTAS, PRINCIPIOS, obsoleto as esObsoleto, pauta, slug, type Criterio } from "../../data/criterios";
 import { EJEMPLOS } from "../../data/ejemplos";
 import { w3cUrl } from "../../data/w3c";
+import { NOTAS_RD707, RD707 } from "../../data/cognitiva";
 import { fechaLarga, fechaModificacion } from "../../lib/fechas";
 
 export function getStaticPaths() {
@@ -31,6 +32,7 @@ const n = c.id[0];
 const p = pauta(c.id);
 const ejemplos = EJEMPLOS[c.id] ?? [];
 const obsoleto = esObsoleto(c.id);
+const notaRD707 = NOTAS_RD707[c.id];
 const estado =
   c.nivel === "AAA"
     ? "Recomendable; la ley no lo exige."
@@ -232,6 +234,17 @@ const articulo = {
               <b>¿Dudas con una imagen concreta?</b> Usa la herramienta <a href="/alt/" class="font-bold">¿Qué alt le pongo?</a>: unas
               preguntas te llevan al alt adecuado, con el porqué y el código.
             </p>
+          )
+        }
+        {
+          notaRD707 && (
+            <aside aria-labelledby="t-rd707" class="not-prose mt-6 rounded-xl border border-line bg-sunk px-5 py-4">
+              <h2 id="t-rd707" class="text-[1.05rem] font-bold">En España: accesibilidad cognitiva</h2>
+              <p class="mt-1">
+                {notaRD707} Fuente:{" "}
+                <a href={RD707.url} target="_blank" rel="noopener">{RD707.nombre}</a>, que entra en vigor el 2 de enero de 2027.
+              </p>
+            </aside>
           )
         }
       </section>

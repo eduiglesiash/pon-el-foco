@@ -1,6 +1,10 @@
 ---
 import Figura from "./Figura.astro";
 import { CRITERIOS, PRINCIPIOS, PRINCIPIOS_TEXTO, obsoleto } from "../data/criterios";
+import { RD707 } from "../data/cognitiva";
+
+// La web es estática: el tiempo verbal del aviso se decide al compilar
+const rdEnVigor = new Date() >= new Date(RD707.vigor);
 
 const facts = [
   {
@@ -37,6 +41,17 @@ const principios = Object.entries(PRINCIPIOS).map(([n, name]) => ({
 ---
 
 <section aria-labelledby="t-hero" class="wrap pt-[clamp(2.5rem,6vw,5rem)] pb-10">
+  <aside aria-label="Novedad normativa" class="mb-10 rounded-xl border border-line bg-sunk px-5 py-3.5">
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <span class="badge-new">Novedad</span>
+      <span>
+        <b>{rdEnVigor ? "Desde el 2 de enero de 2027" : "El 2 de enero de 2027"}</b>
+        {rdEnVigor ? " está en vigor " : " entra en vigor "}el {RD707.nombre} de accesibilidad cognitiva: la información,
+        los formularios y los trámites tienen que entenderse.{" "}
+        <a href="/normativa/#rd-707-2026" class="inline-block py-0.5 font-semibold">Qué cambia y a quién afecta</a>
+      </span>
+    </p>
+  </aside>
   <div class="grid items-center gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
     <div>
       <h1 id="t-hero" class="max-w-[16ch] text-[clamp(2.6rem,1.4rem+4.6vw,5rem)] leading-[0.98] tracking-[-0.04em]">
