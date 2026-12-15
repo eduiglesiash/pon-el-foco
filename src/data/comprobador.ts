@@ -22,7 +22,7 @@ const SERV: Record<Exclude<Serv, "info">, string> = {
 /** Sectores también cubiertos por la Ley 56/2007 para grandes empresas */
 const BIGSECT: Partial<Record<Serv, true>> = { bank: true, tel: true, trans: true, ecom: true };
 
-export function verdict(org: Org, serv: Serv, size: Size): Verdict {
+function verdictBase(org: Org, serv: Serv, size: Size): Verdict {
   if (org === "pub") {
     return {
       tone: "yes",
@@ -76,4 +76,21 @@ export function verdict(org: Org, serv: Serv, size: Size): Verdict {
   ];
   if (size === "big" && BIGSECT[serv]) items.push("Además, como gran empresa del sector, también te afecta la Ley 56/2007.");
   return { tone: "yes", pill: "Obligado", title: "Te aplica la Ley 11/2023 por " + SERV[serv], items };
+}
+
+/** RD 707/2026 (accesibilidad cognitiva), en vigor desde el 2 de enero de 2027: se suma a cualquier resultado */
+function cognitiva(org: Org, serv: Serv, size: Size): string {
+  if (org === "pub")
+    return "Desde el 2 de enero de 2027, el RD 707/2026 añade la accesibilidad cognitiva: formularios y guías en lectura fácil, apoyo para hacer trámites y trámites electrónicos que cumplan el RD 1112/2018.";
+  if (serv === "info")
+    return "Desde el 2 de enero de 2027, el RD 707/2026 pide a quien presta servicios en internet, publicidad incluida, que la información se entienda (como mínimo, en lenguaje sencillo). Si tu web forma parte de una actividad económica, revísalo.";
+  return (
+    "Desde el 2 de enero de 2027, el RD 707/2026 (accesibilidad cognitiva) pide además lenguaje sencillo en la contratación, el consentimiento y las instrucciones, y una hoja de reclamaciones en lectura fácil." +
+    (size === "micro" ? " Este real decreto no prevé exención para microempresas." : "")
+  );
+}
+
+export function verdict(org: Org, serv: Serv, size: Size): Verdict {
+  const v = verdictBase(org, serv, size);
+  return { ...v, items: [...v.items, cognitiva(org, serv, size)] };
 }

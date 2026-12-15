@@ -1,5 +1,6 @@
 ---
 import SectionHead from "./SectionHead.astro";
+import { RD707 } from "../data/cognitiva";
 
 const timeline = [
   { time: "2016", text: "Directiva (UE) 2016/2102 para el sector público." },
@@ -9,6 +10,7 @@ const timeline = [
   { time: "jun 2021", text: "Obligatorio para las apps del sector público." },
   { time: "28 jun 2025", text: "Entra en aplicación la Ley 11/2023 para empresas.", state: "now" },
   { time: "sep 2026", text: "Se publica EN 301 549 v4.1.1 con WCAG 2.2.", state: "now" },
+  { time: "2 ene 2027", text: "Entra en vigor el RD 707/2026 de accesibilidad cognitiva.", state: "future" },
   { time: "28 jun 2030", text: "Fin del periodo transitorio para servicios previos.", state: "future" },
 ];
 
@@ -32,7 +34,8 @@ const src = "mt-auto text-[.92rem]";
   <div class="wrap">
     <SectionHead title="Qué normas aplican y a quién" id="t-norm">
       Hay dos grandes bloques: uno para el sector público y otro para empresas que venden productos o prestan servicios a
-      consumidores. Ambos se apoyan en la misma norma técnica, la EN 301 549, que a su vez incorpora las pautas WCAG.
+      consumidores. Ambos se apoyan en la misma norma técnica, la EN 301 549, que a su vez incorpora las pautas WCAG. Desde
+      2027 se suma la accesibilidad cognitiva: que la información, además de poder usarse, se entienda.
     </SectionHead>
 
     <div class="grid gap-x-10 gap-y-12 md:grid-cols-2">
@@ -131,6 +134,52 @@ const src = "mt-auto text-[.92rem]";
           <li>Convive con la Ley 11/2023: muchas empresas están afectadas por ambas.</li>
         </ul>
       </article>
+      <article class:list={[law, "md:col-span-2"]}>
+        <h3 class="text-subtitle">
+          Real Decreto 707/2026
+          <span class="badge-new align-middle">En vigor el 2 ene 2027</span>
+        </h3>
+        <p class={tag}>Accesibilidad cognitiva · todos los sectores</p>
+        <div class="grid gap-x-10 gap-y-3 md:grid-cols-2">
+          <div class="flex min-w-0 flex-col gap-3">
+            <p>
+              Aprueba el reglamento de accesibilidad cognitiva que pedía la Ley 6/2022. Busca que cualquier persona
+              <b>entienda</b> la información y sepa qué hacer, también quien tiene discapacidad intelectual, poca práctica
+              lectora o no domina el idioma.
+            </p>
+            <p class={who}>
+              <b>A quién obliga:</b> administraciones, telecomunicaciones, quien presta servicios en internet (Ley 34/2002,
+              publicidad incluida) y quien ofrece bienes y servicios al público. El reglamento no prevé exención para
+              microempresas.
+            </p>
+            <p class="text-[.95rem] text-muted">
+              No cambia los requisitos técnicos de webs y apps, que siguen siendo los de su normativa (WCAG a través de la EN
+              301 549): los <b>complementa</b> con requisitos de comprensión.
+            </p>
+          </div>
+          <ul class={list}>
+            <li>
+              Información, como mínimo, en <b>lenguaje sencillo</b>: frases cortas, palabras de uso común y sin acrónimos.
+            </li>
+            <li>
+              Contratación, consentimiento e instrucciones de uso, en lenguaje sencillo. La hoja de reclamaciones, en
+              <b>lectura fácil</b>.
+            </li>
+            <li>
+              Formularios, identificación, firma y pago comprensibles. La información accesible no tiene coste añadido,
+              aunque se dé con apps o asistentes.
+            </li>
+            <li>
+              En el sector público: formularios y guías en lectura fácil, apoyo para hacer trámites y trámites electrónicos
+              que cumplan el RD 1112/2018.
+            </li>
+            <li>Sanciones: las del régimen general de la Ley General de Derechos de las Personas con Discapacidad.</li>
+          </ul>
+        </div>
+        <p class={src}>
+          <a href={RD707.url} target="_blank" rel="noopener">Texto consolidado en el BOE</a>
+        </p>
+      </article>
     </div>
 
     <div
@@ -140,7 +189,8 @@ const src = "mt-auto text-[.92rem]";
       class="-mx-2 mt-10 overflow-x-auto px-2 pt-2 pb-2"
     >
       <ol
-        class="relative m-0 grid min-w-304 list-none grid-cols-[repeat(8,minmax(9.5rem,1fr))] p-0 before:absolute before:inset-x-0 before:top-[2.4rem] before:h-1.5 before:rounded-full before:bg-ink"
+        class="relative m-0 grid list-none p-0 before:absolute before:inset-x-0 before:top-[2.4rem] before:h-1.5 before:rounded-full before:bg-ink"
+        style={`grid-template-columns: repeat(${timeline.length}, minmax(9.5rem, 1fr)); min-width: ${timeline.length * 9.5}rem`}
       >
         {
           timeline.map((t) => (

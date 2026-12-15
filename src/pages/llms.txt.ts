@@ -12,7 +12,7 @@ export const GET: APIRoute = ({ site }) => {
   const lineas = [
     "# Pon el foco",
     "",
-    "> Accesibilidad web y WCAG en español: la normativa de España y la UE (RD 1112/2018, Ley 11/2023, EN 301 549) y los criterios WCAG 2.2 explicados con ejemplos de código, componentes accesibles, atributos ARIA y una herramienta para decidir el texto alternativo de las imágenes. Contenido orientativo; no sustituye al asesoramiento jurídico.",
+    "> Accesibilidad web y WCAG en español: la normativa de España y la UE (RD 1112/2018, Ley 11/2023, RD 707/2026 de accesibilidad cognitiva, EN 301 549) y los criterios WCAG 2.2 explicados con ejemplos de código, componentes accesibles, atributos ARIA y una herramienta para decidir el texto alternativo de las imágenes. Contenido orientativo; no sustituye al asesoramiento jurídico.",
     "",
     "## Secciones",
     `- [Criterios WCAG 2.2](${url("/criterios/")}): los criterios de nivel A, AA y AAA con buscador y filtros.`,

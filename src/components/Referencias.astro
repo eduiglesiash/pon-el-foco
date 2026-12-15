@@ -1,7 +1,8 @@
 ---
 import SectionHead from "./SectionHead.astro";
 
-/** Enlaces oficiales comprobados en octubre de 2026. */
+/** Enlaces oficiales comprobados en octubre de 2026 (el RD 707/2026, en diciembre de 2026). */
+import { RD707 } from "../data/cognitiva";
 const grupos = [
   {
     title: "Legislación española",
@@ -15,6 +16,11 @@ const grupos = [
         href: "https://www.boe.es/buscar/act.php?id=BOE-A-2018-12699",
         label: "Real Decreto 1112/2018",
         text: "Accesibilidad de webs y apps del sector público. Útil si trabajas para la Administración.",
+      },
+      {
+        href: RD707.url,
+        label: "Real Decreto 707/2026 (accesibilidad cognitiva)",
+        text: "Que la información se entienda: lenguaje sencillo, lectura fácil y trámites comprensibles. Entra en vigor el 2 de enero de 2027.",
       },
       {
         href: "https://www.boe.es/buscar/act.php?id=BOE-A-2007-22440",
